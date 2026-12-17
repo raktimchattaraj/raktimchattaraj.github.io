@@ -148,14 +148,14 @@
 #rc-study .contact-hero{text-align:center;max-width:600px;margin:auto}
 #rc-study .contact-hero .actions{justify-content:center;margin-top:22px}
 #rc-study .contact-hero a{text-decoration:none}
-#rc-study .separate-block.entered h2,#rc-study .separate-block.entered .section-grid>div,#rc-study .separate-block.entered .milestone,#rc-study .separate-block.entered .skill-tile,#rc-study .separate-block.entered .project,#rc-study .separate-block.entered .award-card{animation:rc-section-enter .75s cubic-bezier(.2,.7,.4,1) both}
-#rc-study .separate-block.entered .skill-tile:nth-child(2),#rc-study .separate-block.entered .milestone:nth-child(2),#rc-study .separate-block.entered .project:nth-child(2){animation-delay:.08s}
-#rc-study .separate-block.entered .skill-tile:nth-child(3),#rc-study .separate-block.entered .milestone:nth-child(3){animation-delay:.16s}
-#rc-study .separate-block.entered .skill-tile:nth-child(4){animation-delay:.24s}
+#rc-study .separate-block.entered:not([data-fx-override]) h2,#rc-study .separate-block.entered:not([data-fx-override]) .section-grid>div,#rc-study .separate-block.entered:not([data-fx-override]) .milestone,#rc-study .separate-block.entered:not([data-fx-override]) .skill-tile,#rc-study .separate-block.entered:not([data-fx-override]) .project,#rc-study .separate-block.entered:not([data-fx-override]) .award-card{animation:rc-section-enter .75s cubic-bezier(.2,.7,.4,1) both}
+#rc-study .separate-block.entered:not([data-fx-override]) .skill-tile:nth-child(2),#rc-study .separate-block.entered:not([data-fx-override]) .milestone:nth-child(2),#rc-study .separate-block.entered:not([data-fx-override]) .project:nth-child(2){animation-delay:.08s}
+#rc-study .separate-block.entered:not([data-fx-override]) .skill-tile:nth-child(3),#rc-study .separate-block.entered:not([data-fx-override]) .milestone:nth-child(3){animation-delay:.16s}
+#rc-study .separate-block.entered:not([data-fx-override]) .skill-tile:nth-child(4){animation-delay:.24s}
 @keyframes rc-section-enter{from{opacity:.2;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
 #rc-study.paused .separate-block:before,#rc-study.paused .code-orbit:after,#rc-study.paused .award-medal{animation-play-state:paused}
 #rc-study.paused .separate-block.entered *{animation:none!important}
-@media(prefers-reduced-motion:reduce){#rc-study .separate-block:before,#rc-study .code-orbit:after,#rc-study .award-medal,#rc-study .separate-block.entered *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#rc-study .separate-block:before,#rc-study .code-orbit:after,#rc-study .award-medal,#rc-study .separate-block.entered:not([data-fx-override]) *{animation:none!important}}
 @media(max-width:660px){#rc-study .bar{padding:14px 19px}#rc-study nav{justify-content:flex-start;row-gap:5px}#rc-study nav button{font-size:12px;padding:6px}#rc-study .separate-block{padding:33px 23px}#rc-study .section-grid{grid-template-columns:1fr;gap:14px}#rc-study .about-art{height:165px}#rc-study .skill-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#rc-study .milestone{grid-template-columns:70px 1fr;gap:12px}#rc-study .award-card{gap:15px;padding:15px}#rc-study .award-medal{width:68px;height:68px;font-size:26px}}
 
 #rc-study .brand-logo{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:5px;flex:none;vertical-align:middle}
@@ -201,8 +201,8 @@
 @keyframes rc-section-enter{from{opacity:.15;transform:translateY(-22px)}to{opacity:1;transform:translateY(0)}}
 #rc-study .section-grid>div:nth-child(2){animation-delay:.11s}
 #rc-study .campus-layout{transition:filter .3s}
-#rc-study .separate-block.entered .campus-layout,#rc-study .separate-block.entered .contact-hero{animation:rc-section-enter .9s cubic-bezier(.2,.7,.4,1) both}
-#rc-study .hero .copy{animation:rc-section-enter .85s cubic-bezier(.2,.7,.4,1) both}
+#rc-study .separate-block.entered:not([data-fx-override]) .campus-layout,#rc-study .separate-block.entered:not([data-fx-override]) .contact-hero{animation:rc-section-enter .9s cubic-bezier(.2,.7,.4,1) both}
+#rc-study .hero:not([data-fx-override]) .copy{animation:rc-section-enter .85s cubic-bezier(.2,.7,.4,1) both}
 #rc-study.paused .hero .copy{animation:none}
 @media(prefers-reduced-motion:reduce){#rc-study .hero .copy{animation:none}}
 #rc-study [data-panel="about"]{--heading:#a2f4d9;--intro:#f2fff9;--copy:#c1d9d2;--highlight:#ffda93}
@@ -544,6 +544,14 @@
 #rc-study #studio #lookSample strong{display:block;font:600 17px/1.25 var(--topicFace)!important;margin-bottom:6px}
 #rc-study #studio #lookSample span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;color:var(--soft)}
 #rc-study #studio #lookSample>div{min-width:0}
+</style><style>
+#studio #fxRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(246px,100%),1fr));gap:12px}
+#studio .fxChoice{border:1px solid var(--line);padding:12px;background:var(--panel);border-radius:15px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:8px;overflow:hidden;align-content:start}
+#studio .fxChoice>div{display:flex;justify-content:space-between;align-items:center;gap:6px;grid-column:1/-1}
+#studio .fxChoice strong{font:600 17px Space,Arial;overflow-wrap:anywhere;color:var(--accent)}
+#rc-study #studio .fxChoice button{font-size:13px;white-space:nowrap;padding:6px 9px;min-height:36px}
+#rc-study #studio .fxChoice select{padding:9px 3px;font-size:14px}
+#studio .fxChoice label{font-size:12px;margin:0;color:var(--soft)}
 </style><dialog id="studio" aria-labelledby="owner-title">
 <header><svg class="rcLogo" role="img" aria-label="RC" viewBox="0 0 56 56"><rect x="1" y="1" width="54" height="54" rx="16" fill="#101827" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="var(--accent)" d="M12 39V17H21A6 6 0 0 1 21 29H14M20 29L28 39"/><path stroke="var(--glow)" d="M44 19A11 11 0 1 0 44 37"/></g><circle cx="45" cy="11" r="2" fill="var(--accent)"/></svg><div><small>PORTFOLIO STUDIO</small><h2 id="owner-title">Owner profile</h2></div><button type="button" class="mini" id="exitOwner" aria-label="Close and sign out">×</button></header>
 <form id="signin">
@@ -571,7 +579,7 @@
 <label>Photo position on desktop<select name="photoSide"><option value="right">Right</option><option value="left">Left</option></select></label>
 <button type="button" class="mini" id="defaultLook">Reset fonts &amp; layout</button>
 <small>Preview shows your name, role, introduction and photo. On phones the photo stays below the text.</small>
-</details><details><summary>Colours</summary><div id="tintSample"></div><label>Primary hue<input type="range" name="tint" min="0" max="360"></label><label>Highlight hue<input type="range" name="highlight" min="0" max="360"></label></details>
+</details><details id="fxPanel"><summary>Page animations</summary><small>Choose how each section enters the screen. Preview animates its title here. Gallery appears when you add photos. In-page effects like the panda and train stay separate.</small><div id="fxRows"></div></details><details><summary>Colours</summary><div id="tintSample"></div><label>Primary hue<input type="range" name="tint" min="0" max="360"></label><label>Highlight hue<input type="range" name="highlight" min="0" max="360"></label></details>
 <details><summary>Languages · 23</summary><label>Default visitor language<select name="startLanguage"></select></label><label>Edit profile translation<select name="languageEdit"></select></label><small>English is in Profile. Blank fields use built-in text or English.</small><div id="translations"></div></details>
 <details><summary>Custom sections</summary><div id="sectionsList"></div><button class="mini" type="button" id="addsections">+ Add section</button></details>
 <details><summary>Photo gallery</summary><div id="photosList"></div><button class="mini" type="button" id="addphotos">+ Add photo</button></details>
@@ -761,12 +769,82 @@ function loadLook(d){d=migratedLook(d);for(let k of lookKeys){f[k].value=d[k]||'
 q('#defaultLook').onclick=()=>loadLook({});
 for(let k of [...lookKeys,'tint','highlight','first','last','role','intro'])f[k].addEventListener('input',paintLook);
 const icons=['M5 21v-2a7 5 0 0 1 14 0v2M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0','M3 19 4 14 16 2 21 7 9 19 3 20M13 5 18 10','M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0C19 11 16 8 12 2Z','M21 12A9 9 0 1 1 3 12 9 9 0 1 1 21 12M3 12H21M12 3Q4 12 12 21Q20 12 12 3','M3 4H21V20H3ZM3 10H21M10 10V20','M3 3H21V21H3ZM3 18L10 11 15 16 18 13 21 16M15 8H16','M3 6H9L12 9H21V20H3Z','M3 3H21V16H3ZM8 8H16M9 13V22L12 20 15 22V13Z','M7 3H17V9A5 5 0 0 1 7 9ZM7 5H3Q3 12 8 12M17 5H21Q21 12 16 12M12 14V20M7 21H17'];
-all('#profileEdit summary').forEach((node,i)=>{let svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(svg.namespaceURI,'path');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');p.setAttribute('d',icons[i]);svg.append(p);node.prepend(svg)});
+icons.splice(2,0,'M8 4L21 12 8 20ZM3 6V18');all('#profileEdit summary').forEach((node,i)=>{let svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(svg.namespaceURI,'path');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');p.setAttribute('d',icons[i]);svg.append(p);node.prepend(svg)});
+
+const fxStyles={
+ original:['Original',{transform:'translateY(18px)'}],
+ fade:['Fade in',{}],
+ rise:['Slide up',{transform:'translateY(42px)'}],
+ drop:['Slide down',{transform:'translateY(-42px)'}],
+ zoom:['Zoom in',{transform:'scale(.91)'}],
+ left:['Reveal from left',{clipPath:'inset(0 100% 0 0)'}],
+ right:['Reveal from right',{clipPath:'inset(0 0 0 100%)'}],
+ iris:['Centre reveal',{clipPath:'inset(0 48% 0 48% round 36px)'}],
+ float:['Soft bounce',{transform:'translateY(30px) scale(.97)'}],
+ turn:['Tilt in',{transform:'scale(.92) rotate(-2deg)'}],
+ none:['No entrance',{}]
+};
+const fxTime={fast:420,normal:800,slow:1350},fxPages=all('section[data-panel]'),fxPrefs=matchMedia('(prefers-reduced-motion: reduce)');
+function fxConfig(o){return {effect:Object.hasOwn(fxStyles,o?.effect)?o.effect:'original',speed:Object.hasOwn(fxTime,o?.speed)?o.speed:'normal'}}
+const runningFX=new Map;
+function stopFX(node){runningFX.get(node)?.cancel();runningFX.delete(node)}
+function stopAllFX(){for(let node of runningFX.keys())stopFX(node)}
+function runFX(node,cfg){
+ stopFX(node);
+ if(cfg.effect==='none'||fxPrefs.matches||r.classList.contains('paused')||!node.animate)return;
+ let from=fxStyles[cfg.effect][1],to={opacity:1};
+ if(from.transform)to.transform='translateY(0) scale(1) rotate(0deg)';
+ if(from.clipPath)to.clipPath='inset(0 0 0 0 round 0px)';
+ let a=node.animate([{opacity:.12,...from},to],{duration:fxTime[cfg.speed],easing:cfg.effect==='float'?'cubic-bezier(.25,1.6,.46,1)':'cubic-bezier(.22,.75,.24,1)'});
+ runningFX.set(node,a);a.onfinish=()=>{if(runningFX.get(node)===a)runningFX.delete(node)}
+}
+fxPrefs.addEventListener('change',stopAllFX);q('.motion').addEventListener('click',stopAllFX);
+let fxWatcher;
+function mountFX(d){
+ fxWatcher?.disconnect();stopAllFX();
+ const nodes=[...fxPages,...all('article.addedBlock')];
+ if('IntersectionObserver' in window)fxWatcher=new IntersectionObserver(entries=>{for(let e of entries){
+ if(e.isIntersecting)runFX(e.target,e.target.motionCfg);else stopFX(e.target)
+ }},{rootMargin:'0px 0px -5% 0px'});
+ for(let node of nodes){
+ let cfg=fxConfig(node.dataset.panel?d.animations?.[node.dataset.panel]:node.motionCfg);
+ node.motionCfg=cfg;
+ const native=cfg.effect==='original'&&cfg.speed==='normal'&&node.dataset.panel;
+ node.toggleAttribute('data-fx-override',!native);
+ if(!native&&cfg.effect!=='none')fxWatcher?.observe(node)
+ }
+}
+function fxControl(name,initial,key){
+ let value=fxConfig(initial),card=elem('div','',q('#fxRows'));card.className='fxChoice';card.dataset.fx=key;
+ let top=elem('div','',card),title=elem('strong',name,top),play=elem('button','Preview',top);
+ play.type='button';play.className='mini';
+ function choice(label,options,val){
+ let n=elem('select','',elem('label',label,card));for(let [k,v] of Object.entries(options))n.add(new Option(v,k));n.value=val;return n}
+ let effect=choice('Entrance',Object.fromEntries(Object.entries(fxStyles).map(([k,v])=>[k,v[0]])),value.effect);
+ let speed=choice('Speed',{fast:'Fast',normal:'Normal',slow:'Slow'},value.speed);
+ card.readFX=()=>({effect:effect.value,speed:speed.value});
+ function update(){speed.disabled=effect.value==='none';play.textContent=speed.disabled?'Off':'Preview';play.disabled=speed.disabled}
+ play.onclick=()=>{if(fxPrefs.matches||r.classList.contains('paused'))notice('Motion is paused or reduced on this device.');runFX(title,card.readFX())};
+ effect.onchange=speed.onchange=()=>{update();play.onclick()};update();
+ card.rename=v=>title.textContent=v||'New section';
+ return card
+}
+function resetFX(){q('#fxRows').replaceChildren()}
+function fillFX(d){
+ resetFX();fxPages.forEach((node,i)=>fxControl(fields[i][0],d.animations?.[node.dataset.panel],node.dataset.panel));
+ fxControl('Photo gallery',d.animations?.gallery,'gallery')
+}
+function gatherFX(){return Object.fromEntries(all('#fxRows .fxChoice').filter(n=>n.dataset.fx!=='custom').map(n=>[n.dataset.fx,n.readFX()]))}
+function syncFX(){
+ let rows=all('#sectionsList fieldset');for(let el of all('#fxRows [data-fx="custom"]'))if(!rows.some(row=>row.fx===el))el.remove();
+ for(let row of rows)if(row.fx)q('#fxRows').append(row.fx)
+}
+new MutationObserver(syncFX).observe(q('#sectionsList'),{childList:true});
 
 const sets={sections:'section',awards:'achievement',photos:'photo'},picker=f.languageEdit;
 for(let opt of lang.options){f.startLanguage.add(opt.cloneNode(true));if(opt.value!=='en')picker.add(opt.cloneNode(true))}
 q('#reveal').onclick=e=>{let p=login.elements.pass;p.type=p.type==='password'?'text':'password';e.target.textContent=p.type==='password'?'Show password':'Hide password'};
-function clearExtras(){
+function clearExtras(){resetFX();
  for(let key in sets)q('#'+key+'List').replaceChildren();
  login.elements.pass.type='password';q('#reveal').textContent='Show password';
  q('#translations').replaceChildren();q('#photoSample').removeAttribute('src');q('#lookSample img').removeAttribute('src');q('#lookSample b').textContent=q('#lookSample strong').textContent=q('#lookSample span').textContent=''
@@ -781,11 +859,12 @@ function extraRow(key,x={}){
  function control(label,tag='input',type='text'){
  let n=elem(tag,'',elem('label',label,row));if(tag==='input')n.type=type;return n}
  let title=control(key==='photos'?'Photo caption':'Title');title.required=true;title.value=x.title||'';title.maxLength=65;
+ if(key==='sections'){row.fx=fxControl(title.value||'New section',x.motion,'custom');title.oninput=()=>row.fx.rename(title.value)}
  let note=control('Details or date','textarea');note.value=x.note||'';note.maxLength=2500;
  let url=control('Link (optional)','input','url');url.value=x.url||'';
  let pic=elem('img','',row);if(x.img)pic.src=x.img;pic.alt='';
  let image=control('Image','input','file');image.accept='image/png,image/jpeg,image/webp';image.required=key==='photos'&&!x.img;previewFile(image,pic);
- row.read=async()=>({title:title.value.trim(),note:note.value.trim(),url:url.value.trim(),img:await fileData(image,row.original)});
+ row.read=async()=>({motion:row.fx?.readFX(),title:title.value.trim(),note:note.value.trim(),url:url.value.trim(),img:await fileData(image,row.original)});
  let bar=elem('div','',row);bar.className='rowBtns';
  function btn(t,fn){let b=elem('button',t,bar);b.type='button';b.className='mini';b.onclick=fn}
  btn('↑ Up',()=>row.previousElementSibling?.before(row));btn('↓ Down',()=>row.nextElementSibling?.after(row));
@@ -793,7 +872,7 @@ function extraRow(key,x={}){
 }
 for(let k in sets)q('#add'+k).onclick=()=>extraRow(k).focus();
 function fillExtras(d){
- clearExtras();f.handle.value=d.handle||'raktimchattaraj';f.startLanguage.value=d.startLanguage||'en';f.tint.value=d.tint??165;f.highlight.value=d.highlight??43;tintSample();
+ clearExtras();fillFX(d);f.handle.value=d.handle||'raktimchattaraj';f.startLanguage.value=d.startLanguage||'en';f.tint.value=d.tint??165;f.highlight.value=d.highlight??43;tintSample();
  q('#photoSample').src=d.avatar||q('.portrait img').src;loadLook(d);
  for(let key in sets)for(let x of d[key]||[])extraRow(key,x);
  for(let o of picker.options){
@@ -803,7 +882,7 @@ function fillExtras(d){
 }
 function tintSample(){q('#tintSample').style.background='linear-gradient(110deg,hsl('+f.tint.value+' 95% 72%),hsl('+f.highlight.value+' 95% 66%))'}
 f.tint.oninput=f.highlight.oninput=tintSample;
-async function collectExtras(d){Object.assign(d,readLook());
+async function collectExtras(d){Object.assign(d,readLook());d.animations=gatherFX();
  d.handle=f.handle.value.trim().replace(/^@/,'');d.startLanguage=f.startLanguage.value;d.tint=+f.tint.value;d.highlight=+f.highlight.value;d.bio={};
  for(let box of all('#translations>div'))for(let n of box.querySelectorAll('textarea'))if(n.value.trim())(d.bio[box.dataset.locale]??={})[n.dataset.bio]=n.value.trim();
  for(let key in sets){d[key]=[];for(let row of all('#'+key+'List fieldset'))d[key].push(await row.read())}
@@ -817,16 +896,16 @@ function applyExtras(d){setLook(r,d);
  q('#handle').textContent='@'+(d.handle||'raktimchattaraj');liveBio=d.bio||{};lang.value=d.startLanguage||'en';if(!lang.value)lang.value='en';
  if(d.tint!==undefined){r.style.setProperty('--h',d.tint);r.style.setProperty('--h2',d.highlight);r.dispatchEvent(new Event('savedcolors'));all('.sw').forEach(b=>b.setAttribute('aria-pressed','false'))}
  all('.addedBlock,.newTab').forEach(n=>n.remove());
- function block(title){
- let node=document.createElement('article');node.className='addedBlock';q('[data-panel="contact"]').before(node);
+ function block(title,motion){
+ let node=document.createElement('article');node.className='addedBlock';node.motionCfg=motion;q('[data-panel="contact"]').before(node);
  elem('h2',title,node);let btn=elem('button',title,q('nav'));btn.className='newTab';q('nav [data-tab="contact"]').before(btn);btn.onclick=()=>node.scrollIntoView({block:'start'});return node}
  function card(parent,x,heading=true){
  let a=elem('div','',parent);a.className='addedCard';a.dir='auto';
  if(x.img){let img=elem('img','',a);img.src=x.img;img.alt=x.title;img.loading='lazy'}
  if(heading)elem('h3',x.title,a);if(x.note)elem('p',x.note,a);if(x.url)link(a,'Open ↗',x.url).className='mini'}
  if(d.awards?.length){let grid=elem('div','',q('[data-panel="achievements"]'));grid.className='addedBlock addedGrid';d.awards.forEach(x=>card(grid,x))}
- if(d.photos?.length){let grid=elem('div','',block('Gallery'));grid.className='addedGrid';d.photos.forEach(x=>card(grid,x))}
- for(let x of d.sections||[])card(block(x.title),x,false)
+ if(d.photos?.length){let grid=elem('div','',block('Gallery',d.animations?.gallery));grid.className='addedGrid';d.photos.forEach(x=>card(grid,x))}
+ for(let x of d.sections||[])card(block(x.title,x.motion),x,false);mountFX(d)
 }
 
 function validate(d){
