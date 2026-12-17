@@ -477,7 +477,8 @@
 <section class="detail separate-block" data-panel="certificates"><h2>My <span>certificates.</span></h2><div class="wardrobe"><div class="shelf" inert></div><button class="doors" aria-label="Open certificate cabinet"><span class="door"></span><span class="door"></span></button></div><button class="action cab-toggle">Open cabinet</button><dialog id="cert-view" aria-label="Certificate"><button aria-label="Close">×</button><img alt="Participation certificate"></dialog></section><section id="bhakti" class="detail separate-block" data-panel="spiritual" data-scene="both"><div class="bhFrame">
 <div class="bhTop">VRINDAVAN</div><h2 id="bhTitle">RADHE RADHE SHREE HARIBANS</h2>
 <p id="bhText">A moment of devotion by the Yamuna, in the light of Vrindavan.</p>
-<div class="bhArt"><svg class="braj" viewBox="0 0 960 308" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Krishna plays the flute beside a calf under a tree by the Yamuna, with Vrindavan temples in the distance">
+<div id="vrPicker"><button id="vrFilm" aria-pressed="true">Vrindavan film</button><button id="vrDrawing" aria-pressed="false">Krishna Lila</button></div>
+<div id="vrScreen"></div><a id="vrWatch" target="_blank" rel="noopener">Watch on YouTube</a><div class="bhArt" hidden><svg class="braj" viewBox="0 0 960 308" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Krishna plays the flute beside a calf under a tree by the Yamuna, with Vrindavan temples in the distance">
 <defs>
 <linearGradient id="dusk" x2="0" y2="1"><stop stop-color="#24194b"/><stop offset=".47" stop-color="#a05281"/><stop offset=".78" stop-color="#ffac70"/><stop offset="1" stop-color="#ffde96"/></linearGradient>
 <linearGradient id="river" x2="0" y2="1"><stop stop-color="#dd8087"/><stop offset=".55" stop-color="#78497a"/><stop offset="1" stop-color="#2a224d"/></linearGradient>
@@ -622,6 +623,13 @@
 @keyframes bhSway{from{transform:rotate(-3deg)}to{transform:rotate(4deg)}}
 @keyframes bhNod{to{transform:rotate(-21deg)}}
 @keyframes bhSong{0%{opacity:0}24%{opacity:1;transform:translate(-23px,-10px)}70%{opacity:.9;transform:translate(-65px,-52px)}100%{opacity:0;transform:translate(-100px,-67px)}}
+</style><style>
+#vrPicker{display:inline-flex;gap:4px;border:1px solid #ffc38066;border-radius:28px;padding:4px;margin:0 auto 18px}
+#rc-study #vrPicker button{background:transparent;color:#fff2da;cursor:pointer;padding:11px clamp(9px,2vw,22px);font:600 14px Outfit,Arial;border-radius:24px;border:0}
+#rc-study #vrPicker button[aria-pressed=true]{color:#36203a;background:#ffdb94}
+#vrScreen{width:100%;max-width:920px;min-height:200px;aspect-ratio:16/9;background:#170e21;border:1px solid #ffdc9270;margin:auto;border-radius:20px;overflow:hidden;position:relative}
+#vrScreen iframe{position:absolute;inset:0;display:block;border:0;width:100%;height:100%}
+#rc-study #vrWatch:not([hidden]){display:inline-block;margin-top:12px;color:#ffdb94;font:14px Outfit,Arial}
 </style><dialog id="studio" aria-labelledby="owner-title">
 <header><svg class="rcLogo" role="img" aria-label="RC" viewBox="0 0 56 56"><rect x="1" y="1" width="54" height="54" rx="16" fill="#101827" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="var(--accent)" d="M12 39V17H21A6 6 0 0 1 21 29H14M20 29L28 39"/><path stroke="var(--glow)" d="M44 19A11 11 0 1 0 44 37"/></g><circle cx="45" cy="11" r="2" fill="var(--accent)"/></svg><div><small>PORTFOLIO STUDIO</small><h2 id="owner-title">Owner profile</h2></div><button type="button" class="mini" id="exitOwner" aria-label="Close and sign out">×</button></header>
 <form id="signin">
@@ -652,7 +660,7 @@
 </details><details id="fxPanel"><summary>Page animations</summary><small>Choose how each section enters the screen. Preview animates its title here. Gallery appears when you add photos. In-page effects like the panda and train stay separate.</small><div id="fxRows"></div></details><details><summary>Colours</summary><div id="tintSample"></div><label>Primary hue<input type="range" name="tint" min="0" max="360"></label><label>Highlight hue<input type="range" name="highlight" min="0" max="360"></label></details>
 <details><summary>Languages · 23</summary><label>Default visitor language<select name="startLanguage"></select></label><label>Edit profile translation<select name="languageEdit"></select></label><small>English is in Profile. Blank fields use built-in text or English.</small><div id="translations"></div></details>
 <details id="bhEditor"><summary>Spiritual</summary><label>Heading<input name="bhTitle" required maxlength="130"></label><label>Devotional text<textarea name="bhText" rows="3" maxlength="1500" dir="auto"></textarea></label>
-<label>Scene animation<select name="bhScene"><option value="both">Vrindavan + Krishna Lila</option><option value="river">Vrindavan only</option><option value="flute">Krishna Lila only</option><option value="still">Still illustration</option></select></label><div class="pair"><fieldset><legend>Picture 1</legend><img alt="Preview" id="bhPrev0"><label>Caption<input name="bhCap0" maxlength="100" required></label><label>Replace image<input type="file" name="bhFile0" accept="image/jpeg,image/png,image/webp"></label><button type="button" class="mini" id="bhReset0">Restore original image</button></fieldset><fieldset><legend>Picture 2</legend><img alt="Preview" id="bhPrev1"><label>Caption<input name="bhCap1" maxlength="100" required></label><label>Replace image<input type="file" name="bhFile1" accept="image/jpeg,image/png,image/webp"></label><button type="button" class="mini" id="bhReset1">Restore original image</button></fieldset></div></details><details><summary>Custom sections</summary><div id="sectionsList"></div><button class="mini" type="button" id="addsections">+ Add section</button></details>
+<label>Vrindavan film · YouTube URL<input type="url" required name="vrLink" maxlength="600"></label><button type="button" id="vrReset" class="mini">Restore original film</button><small>Choose a public video that allows embedding. Visitors can switch between the film and the illustration.</small><label>Krishna Lila illustration<select name="bhScene"><option value="both">Vrindavan + Krishna Lila</option><option value="river">Vrindavan only</option><option value="flute">Krishna Lila only</option><option value="still">Still illustration</option></select></label><div class="pair"><fieldset><legend>Picture 1</legend><img alt="Preview" id="bhPrev0"><label>Caption<input name="bhCap0" maxlength="100" required></label><label>Replace image<input type="file" name="bhFile0" accept="image/jpeg,image/png,image/webp"></label><button type="button" class="mini" id="bhReset0">Restore original image</button></fieldset><fieldset><legend>Picture 2</legend><img alt="Preview" id="bhPrev1"><label>Caption<input name="bhCap1" maxlength="100" required></label><label>Replace image<input type="file" name="bhFile1" accept="image/jpeg,image/png,image/webp"></label><button type="button" class="mini" id="bhReset1">Restore original image</button></fieldset></div></details><details><summary>Custom sections</summary><div id="sectionsList"></div><button class="mini" type="button" id="addsections">+ Add section</button></details>
 <details><summary>Photo gallery</summary><div id="photosList"></div><button class="mini" type="button" id="addphotos">+ Add photo</button></details>
 <details><summary>Projects</summary><div id="projRows"></div><button class="mini" type="button" id="newProj">+ Add project</button></details>
 <details><summary>Certificates</summary><div id="certRows"></div><button class="mini" type="button" id="newCert">+ Add certificate</button></details>
@@ -912,6 +920,40 @@ function syncFX(){
 }
 new MutationObserver(syncFX).observe(q('#sectionsList'),{childList:true});
 
+const vrOriginal='ir0WPdWkLdQ',vrScreen=q('#vrScreen'),vrWatch=q('#vrWatch'),vrArt=q('#bhakti .bhArt'),vrFilm=q('#vrFilm'),vrDrawing=q('#vrDrawing');
+function vrID(input){
+ try{
+ const url=new URL(input),host=url.hostname.replace(/^(www|m)\./,''),parts=url.pathname.split('/');
+ const id=host==='youtu.be'?parts[1]:['youtube.com','youtube-nocookie.com'].includes(host)?(parts[1]==='watch'?url.searchParams.get('v'):['embed','shorts','live'].includes(parts[1])?parts[2]:''):'';
+ if(url.protocol==='https:'&&id&&/^[\w-]{11}$/.test(id))return id
+ }catch{}
+ throw Error('Spiritual — enter a valid HTTPS YouTube video link.')
+}
+const vrURL=id=>'https://www.youtube.com/watch?v='+id;
+let vrActive='',vrVisible=false;
+function vrRender(){
+ if(!vrActive||!vrVisible||vrScreen.hidden||document.hidden){
+ if(!vrScreen.contains(document.fullscreenElement))vrScreen.replaceChildren();return
+ }
+ const auto=!fxPrefs.matches&&!r.classList.contains('paused');
+ const src='https://www.youtube-nocookie.com/embed/'+vrActive+'?playsinline=1&rel=0&loop=1&playlist='+vrActive+'&autoplay='+(auto?'1&mute=1':'0');
+ if(vrScreen.firstChild?.src===src)return;
+ const frame=document.createElement('iframe');frame.title='Vrindavan • YouTube';frame.referrerPolicy='strict-origin-when-cross-origin';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.allowFullscreen=true;frame.src=src;vrScreen.replaceChildren(frame)
+}
+function vrSelect(film){
+ vrFilm.setAttribute('aria-pressed',String(film));vrDrawing.setAttribute('aria-pressed',String(!film));
+ vrScreen.hidden=vrWatch.hidden=!film;vrArt.hidden=film;vrRender()
+}
+function vrSetup(id){
+ vrActive=/^[\w-]{11}$/.test(id||'')?id:vrOriginal;
+ vrWatch.href=vrURL(vrActive);vrWatch.textContent=vrActive===vrOriginal?'Nikunj Films · Watch on YouTube ↗':'Watch on YouTube ↗';vrRender()
+}
+vrFilm.onclick=()=>vrSelect(true);vrDrawing.onclick=()=>vrSelect(false);
+q('#vrReset').onclick=()=>{f.vrLink.value=vrURL(vrOriginal)};
+q('.motion').addEventListener('click',vrRender);fxPrefs.addEventListener('change',vrRender);document.addEventListener('visibilitychange',vrRender);
+if('IntersectionObserver' in window)new IntersectionObserver(([e])=>{vrVisible=e.isIntersecting&&e.intersectionRatio>=.25;vrRender()},{threshold:[0,.25]}).observe(vrScreen);else vrVisible=true;
+vrSetup(vrOriginal);
+
 const bhDefaults={title:q('#bhTitle').textContent,text:q('#bhText').textContent,scene:'both',caps:[0,1].map(i=>q('#bhCap'+i).textContent),images:[]},bhBase=[0,1].map(i=>q('#bhImg'+i).src);
 for(let i of [0,1]){
  let file=f['bhFile'+i],prev=q('#bhPrev'+i);
@@ -920,18 +962,18 @@ for(let i of [0,1]){
 }
 function fillBh(d){
  let b=d.spiritual||bhDefaults;
- f.bhTitle.value=b.title;f.bhText.value=b.text;f.bhScene.value=b.scene;
+ f.vrLink.value=vrURL(b.video||vrOriginal);f.bhTitle.value=b.title;f.bhText.value=b.text;f.bhScene.value=b.scene;
  for(let i of [0,1]){f['bhCap'+i].value=b.caps[i];q('#bhPrev'+i).src=b.images[i]||bhBase[i]}
 }
 async function saveBh(d){
- let b={title:f.bhTitle.value.trim(),text:f.bhText.value.trim(),scene:f.bhScene.value,caps:[],images:[]};
+ let b={video:vrID(f.vrLink.value.trim()),title:f.bhTitle.value.trim(),text:f.bhText.value.trim(),scene:f.bhScene.value,caps:[],images:[]};
  for(let i of [0,1]){b.caps.push(f['bhCap'+i].value.trim());b.images.push(await fileData(f['bhFile'+i],d.spiritual?.images[i]||null))}
  if(!b.title||b.caps.some(c=>!c))throw Error('Enter a heading and both captions in Spiritual.');
  d.spiritual=b
 }
 function showBh(d){
  let b=d.spiritual||bhDefaults;
- q('#bhTitle').textContent=b.title;q('#bhText').textContent=b.text;q('#bhakti').dataset.scene=b.scene;
+ vrSetup(b.video);q('#bhTitle').textContent=b.title;q('#bhText').textContent=b.text;q('#bhakti').dataset.scene=b.scene;
  for(let i of [0,1]){let img=q('#bhImg'+i);img.src=b.images[i]||bhBase[i];img.alt=b.caps[i];q('#bhCap'+i).textContent=b.caps[i];img.parentElement.querySelector('small').hidden=!!b.images[i]}
 }
 
