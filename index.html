@@ -521,8 +521,8 @@
 #lookSample span{font:16px/1.3 var(--bodyFace)}
 #rc-study #studio #lookSample img{width:clamp(54px,14vw,98px);height:auto;aspect-ratio:1;flex:none;margin-left:auto;border:2px solid var(--accent)}
 #rc-study #studio #lookSample[data-photo-side=left] img{order:-1;margin:0}
-#rc-study[data-title-face]:not([data-title-face=original]) :is(h1,h1 span,.separate-block h2,.separate-block h2 span,.addedBlock h2,h3,.role,.award-card strong){font-family:var(--titleFace),Bangla,Hindi,sans-serif!important}
-#rc-study[data-body-face]:not([data-body-face=original]) :is(section,article,.bar,.foot) :is(p,button,a,li,.branch-label,.kicker,.skill-tile strong,.cert-card strong,small){font-family:var(--bodyFace),Bangla,Hindi,sans-serif!important}
+#rc-study[data-title-face]:not([data-title-face=original]) :is(h1,h1 span){font-family:var(--titleFace),Bangla,Hindi,sans-serif!important}
+#rc-study[data-body-face]:not([data-body-face=original]) :is(section,article,.bar,.foot) :is(p,button:not(.skill-tile),a,li,.branch-label,.kicker,small){font-family:var(--bodyFace),Bangla,Hindi,sans-serif!important}
 #rc-study h1 span{overflow-wrap:anywhere}
 @media(min-width:901px){#rc-study[data-photo-side=left] .hero{grid-template-columns:1fr 1.22fr}#rc-study[data-photo-side=left] .hero .visual{order:-1}}
 #rc-study[data-layout-mode=glass] :is(.hero,.separate-block),#rc-study #studio #lookSample[data-layout-mode=glass]{background-image:radial-gradient(ellipse at 84% 10%,hsl(var(--h2) 86% 50%/.19),transparent 58%),radial-gradient(ellipse at 0 85%,hsl(var(--h) 90% 52%/.18),transparent 64%)}
@@ -534,6 +534,16 @@
 #rc-study[data-layout-mode=paper] .separate-block h2{font-style:italic;border-bottom:1px solid var(--line);padding-bottom:14px}
 #rc-study #studio #lookSample b{font-family:var(--titleFace)!important}
 #rc-study #studio #lookSample span{font-family:var(--bodyFace)!important}
+</style><style>
+#rc-study[data-topic-face]:not([data-topic-face=original]) :is(.separate-block h2,.separate-block h2 span,.addedBlock h2,h3,.role,.award-card strong,.skill-tile strong,.cert-card strong,.milestone strong,.campus-info strong,#skill-title){font-family:var(--topicFace),Bangla,Hindi,sans-serif!important;overflow-wrap:anywhere}
+#rc-study #studio .fontRow{padding:11px 14px;margin:0;min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--panel)}
+#rc-study #studio .fontRow label{margin:0;gap:4px}
+#studio .fontRow label>span{font:600 17px Space,sans-serif}
+#studio .fontRow em{font:600 12px Outfit,sans-serif;letter-spacing:.09em;color:var(--accent);margin-right:6px}
+#rc-study #studio .fontRow select{margin-top:5px;max-width:100%}
+#rc-study #studio #lookSample strong{display:block;font:600 17px/1.25 var(--topicFace)!important;margin-bottom:6px}
+#rc-study #studio #lookSample span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;color:var(--soft)}
+#rc-study #studio #lookSample>div{min-width:0}
 </style><dialog id="studio" aria-labelledby="owner-title">
 <header><svg class="rcLogo" role="img" aria-label="RC" viewBox="0 0 56 56"><rect x="1" y="1" width="54" height="54" rx="16" fill="#101827" stroke="var(--accent)" stroke-width="1.6"/><g fill="none" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path stroke="var(--accent)" d="M12 39V17H21A6 6 0 0 1 21 29H14M20 29L28 39"/><path stroke="var(--glow)" d="M44 19A11 11 0 1 0 44 37"/></g><circle cx="45" cy="11" r="2" fill="var(--accent)"/></svg><div><small>PORTFOLIO STUDIO</small><h2 id="owner-title">Owner profile</h2></div><button type="button" class="mini" id="exitOwner" aria-label="Close and sign out">×</button></header>
 <form id="signin">
@@ -555,12 +565,12 @@
 <label>Introduction<textarea name="intro" required rows="3"></textarea></label><label>About me<textarea name="about" required rows="3"></textarea></label>
 <small>Profile text updates the English version. Contact links and images apply to all languages.</small></details>
 <details id="designBox"><summary>Fonts &amp; design</summary>
-<div id="lookSample"><div><b></b><span></span></div><img alt=""></div>
-<div class="pair"><label>Heading font<select name="titleFace"></select></label><label>Text font<select name="bodyFace"></select></label></div>
+<div id="lookSample"><div><b></b><strong></strong><span></span></div><img alt=""></div>
+<small>Office fonts use the viewer’s installed fonts. When unavailable, a similar font takes their place.</small><fieldset class="fontRow"><label><span><em>01</em> Headline</span><small>Your name on the home page</small><select name="titleFace" aria-label="Headline font"></select></label></fieldset><fieldset class="fontRow"><label><span><em>02</em> Topic</span><small>Section headings, role and card titles</small><select name="topicFace" aria-label="Topic font"></select></label></fieldset><fieldset class="fontRow"><label><span><em>03</em> Body</span><small>Paragraphs, descriptions and navigation</small><select name="bodyFace" aria-label="Body font"></select></label></fieldset>
 <label>Page design<select name="layoutMode"><option value="original">Original · classic</option><option value="glass">Aurora · glass cards</option><option value="grid">Terminal · grid</option><option value="paper">Journal · lines</option></select></label>
 <label>Photo position on desktop<select name="photoSide"><option value="right">Right</option><option value="left">Left</option></select></label>
 <button type="button" class="mini" id="defaultLook">Reset fonts &amp; layout</button>
-<small>Preview shows your name, role and photo. On phones the photo stays below the text.</small>
+<small>Preview shows your name, role, introduction and photo. On phones the photo stays below the text.</small>
 </details><details><summary>Colours</summary><div id="tintSample"></div><label>Primary hue<input type="range" name="tint" min="0" max="360"></label><label>Highlight hue<input type="range" name="highlight" min="0" max="360"></label></details>
 <details><summary>Languages · 23</summary><label>Default visitor language<select name="startLanguage"></select></label><label>Edit profile translation<select name="languageEdit"></select></label><small>English is in Profile. Blank fields use built-in text or English.</small><div id="translations"></div></details>
 <details><summary>Custom sections</summary><div id="sectionsList"></div><button class="mini" type="button" id="addsections">+ Add section</button></details>
@@ -718,22 +728,38 @@ const notice=v=>status.textContent=v,profileKeys=['first','last','role','intro',
 const defaults={first:'Raktim',last:'Chattaraj',role:q('.role').textContent,intro:q('.intro').textContent,about:q('.intro+p').textContent,email:'raktimchattaraj7@gmail.com',linkedin:li,github:q('.github-card').href,instagram:q('a[href*="instagram.com"]').href,award:q('.award-card strong').textContent,eventInfo:q('.award-card p').textContent,achievement:q('.award-card p:last-child').textContent,projects:structuredClone(items),certs:structuredClone(cs)};
 function safeLink(v,domain){if(!v)return '';const u=new URL(v);if(u.protocol!=='https:'||u.username||u.password||domain&&u.hostname!==domain&&!u.hostname.endsWith('.'+domain))throw Error('Use a valid HTTPS link'+(domain?' for '+domain:'')+'.');return u.href}
 const faces={original:['Original',''],space:['Space Grotesk','Space, sans-serif'],outfit:['Outfit','Outfit, sans-serif'],book:['Classic serif','Georgia, "Times New Roman", serif'],code:['Monospace','Consolas, "Courier New", monospace'],clean:['Clean sans','Arial, sans-serif']};
-for(const field of [f.titleFace,f.bodyFace])for(let [k,[name]] of Object.entries(faces))field.add(new Option(name,k));
-const lookKeys=['titleFace','bodyFace','layoutMode','photoSide'];
+const typeGroups=[
+ ['Office essentials','Aptos|Aptos Display|Aptos Narrow|Calibri|Calibri Light|Arial|Arial Black|Arial Narrow|Segoe UI|Segoe UI Light|Segoe UI Semibold|Tahoma|Verdana|Trebuchet MS|Bahnschrift|Candara|Corbel|Century Gothic|Franklin Gothic Medium|Gill Sans MT|Lucida Sans Unicode','Outfit, Arial, sans-serif'],
+ ['Serif','Cambria|Times New Roman|Georgia|Constantia|Garamond|Book Antiqua|Bookman Old Style|Baskerville Old Face|Bell MT|Bodoni MT|Calisto MT|Century|Century Schoolbook|Goudy Old Style|Palatino Linotype|Rockwell|Sitka Text|Sylfaen','Georgia, "Times New Roman", serif'],
+ ['Monospace','Consolas|Courier New|Lucida Console|Cascadia Code|Cascadia Mono|Aptos Mono','monospace'],
+ ['Display and script','Impact|Comic Sans MS|Bradley Hand ITC|Brush Script MT|Cooper Black|Edwardian Script ITC|Forte|Jokerman|Lucida Calligraphy|Lucida Handwriting|Monotype Corsiva|Papyrus|Segoe Print|Segoe Script|Snap ITC|Viner Hand ITC','cursive, Outfit, sans-serif'],
+ ['Indic scripts','Nirmala UI|Vrinda|Mangal|Kokila|Aparajita|Utsaah|Latha|Gautami|Raavi|Shruti|Tunga|Kartika|Kalinga','Bangla, Hindi, sans-serif']
+];
+const faceFields=[f.titleFace,f.topicFace,f.bodyFace];
+for(let field of faceFields)for(let [k,[name]] of Object.entries(faces))field.add(new Option(name,k));
+for(let [group,names,stack] of typeGroups){
+ let nodes=faceFields.map(field=>{let g=elem('optgroup','',field);g.label=group;return g});
+ for(let name of names.split('|')){
+ let key='font-'+name.replaceAll(' ','-'),family='"'+name+'", '+stack;faces[key]=[name,family];
+ for(let g of nodes){let o=new Option(name,key);o.style.fontFamily=family;g.append(o)}
+ }}
+function migratedLook(d){return {...d,topicFace:d.topicFace??d.titleFace}}
+const lookKeys=['titleFace','topicFace','bodyFace','layoutMode','photoSide'];
 function readLook(){return Object.fromEntries(lookKeys.map(k=>[k,f[k].value]))}
-function setLook(el,d){
+function setLook(el,d){d=migratedLook(d);
  for(let k of lookKeys)el.dataset[k]=Array.from(f[k].options).some(o=>o.value===d[k])?d[k]:f[k].options[0].value;
- for(let k of ['titleFace','bodyFace'])el.style.setProperty('--'+k,faces[el.dataset[k]][1]|| (k==='titleFace'?'Arial,sans-serif':'Outfit,sans-serif'))
+ for(let k of ['titleFace','topicFace','bodyFace'])el.style.setProperty('--'+k,faces[el.dataset[k]][1]|| (k==='titleFace'?'Arial,sans-serif':'Outfit,sans-serif'))
 }
 function paintLook(){
  const box=q('#lookSample');setLook(box,readLook());
  box.style.setProperty('--h',f.tint.value);box.style.setProperty('--h2',f.highlight.value);
- q('#lookSample b').textContent=[f.first.value,f.last.value].join(' ');q('#lookSample span').textContent=f.role.value;
+ q('#lookSample b').textContent=[f.first.value,f.last.value].join(' ');q('#lookSample strong').textContent=f.role.value;q('#lookSample span').textContent=f.intro.value.slice(0,125);
+ for(let field of faceFields)field.style.fontFamily=faces[field.value]?.[1]||'Outfit, sans-serif';
  q('#lookSample img').src=q('#photoSample').src
 }
-function loadLook(d){for(let k of lookKeys){f[k].value=d[k]||'';if(!f[k].value)f[k].selectedIndex=0}paintLook()}
+function loadLook(d){d=migratedLook(d);for(let k of lookKeys){f[k].value=d[k]||'';if(!f[k].value)f[k].selectedIndex=0}paintLook()}
 q('#defaultLook').onclick=()=>loadLook({});
-for(let k of [...lookKeys,'tint','highlight','first','last','role'])f[k].addEventListener('input',paintLook);
+for(let k of [...lookKeys,'tint','highlight','first','last','role','intro'])f[k].addEventListener('input',paintLook);
 const icons=['M5 21v-2a7 5 0 0 1 14 0v2M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0','M3 19 4 14 16 2 21 7 9 19 3 20M13 5 18 10','M12 2C8 8 5 11 5 15a7 7 0 0 0 14 0C19 11 16 8 12 2Z','M21 12A9 9 0 1 1 3 12 9 9 0 1 1 21 12M3 12H21M12 3Q4 12 12 21Q20 12 12 3','M3 4H21V20H3ZM3 10H21M10 10V20','M3 3H21V21H3ZM3 18L10 11 15 16 18 13 21 16M15 8H16','M3 6H9L12 9H21V20H3Z','M3 3H21V16H3ZM8 8H16M9 13V22L12 20 15 22V13Z','M7 3H17V9A5 5 0 0 1 7 9ZM7 5H3Q3 12 8 12M17 5H21Q21 12 16 12M12 14V20M7 21H17'];
 all('#profileEdit summary').forEach((node,i)=>{let svg=document.createElementNS('http://www.w3.org/2000/svg','svg'),p=document.createElementNS(svg.namespaceURI,'path');svg.setAttribute('viewBox','0 0 24 24');svg.setAttribute('aria-hidden','true');p.setAttribute('d',icons[i]);svg.append(p);node.prepend(svg)});
 
@@ -743,7 +769,7 @@ q('#reveal').onclick=e=>{let p=login.elements.pass;p.type=p.type==='password'?'t
 function clearExtras(){
  for(let key in sets)q('#'+key+'List').replaceChildren();
  login.elements.pass.type='password';q('#reveal').textContent='Show password';
- q('#translations').replaceChildren();q('#photoSample').removeAttribute('src');q('#lookSample img').removeAttribute('src');q('#lookSample b').textContent=q('#lookSample span').textContent=''
+ q('#translations').replaceChildren();q('#photoSample').removeAttribute('src');q('#lookSample img').removeAttribute('src');q('#lookSample b').textContent=q('#lookSample strong').textContent=q('#lookSample span').textContent=''
 }
 function previewFile(n,p){
  n.onchange=async()=>{let file=n.files[0];if(!file)return;
