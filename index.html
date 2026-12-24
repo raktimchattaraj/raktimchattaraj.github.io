@@ -694,7 +694,7 @@
 <small>Choose Spiritual · Vrindavan tour for the slideshow. Choose Spiritual for additional cards below it. Each item can be moved to another section.</small>
 <label>Upload one or more photos<input type="file" id="multiMedia" multiple accept="image/jpeg,image/png,image/webp"></label>
 <div class="rowBtns"><button type="button" id="newPhoto" class="mini">+ Photo or URL</button><button type="button" id="newStory" class="mini">+ Story, quote or link</button></div>
-<small>Uploads share the 850 KB limit with your other edits. Direct HTTPS image links save space. Visitors load those images from the linked site.</small>
+<small>Uploads share the 1,000 KB limit with your other edits. Direct HTTPS image links save space. Visitors load those images from the linked site.</small>
 <div id="mediaRows"></div></details><details id="designBox"><summary>Fonts &amp; design</summary>
 <div id="lookSample"><div><b></b><strong></strong><span></span></div><img alt=""></div>
 <small>Office fonts use the viewer’s installed fonts. When unavailable, a similar font takes their place.</small><fieldset class="fontRow"><label><span><em>01</em> Headline</span><small>Your name on the home page</small><select name="titleFace" aria-label="Headline font"></select></label></fieldset><fieldset class="fontRow"><label><span><em>02</em> Topic</span><small>Section headings, role and card titles</small><select name="topicFace" aria-label="Topic font"></select></label></fieldset><fieldset class="fontRow"><label><span><em>03</em> Body</span><small>Paragraphs, descriptions and navigation</small><select name="bodyFace" aria-label="Body font"></select></label></fieldset>
@@ -710,7 +710,7 @@
 <details><summary>Projects</summary><div id="projRows"></div><button class="mini" type="button" id="newProj">+ Add project</button></details>
 <details><summary>Certificates</summary><div id="certRows"></div><button class="mini" type="button" id="newCert">+ Add certificate</button></details>
 <details><summary>Achievements</summary><label>Title<input name="award" required></label><label>Event and date<input name="eventInfo" required></label><label>Short description<textarea name="achievement" required></textarea></label><div id="awardsList"></div><button class="mini" type="button" id="addawards">+ Add achievement</button></details>
-<small>Drafts are private. Publishing makes the content, including uploaded files, publicly readable. Total data limit 850 KB.</small>
+<small>Drafts are private. Publishing makes the content, including uploaded files, publicly readable. Total data limit 1,000 KB.</small>
 <div class="rowBtns"><button class="mini" value="draft">Save private draft</button><button class="action" value="published">Publish changes</button></div>
 </form></div>
 <output id="notice" role="status"></output>
@@ -1253,7 +1253,7 @@ for(let [sel,name] of [['#recover','draft'],['#resetLive','published']])q(sel).o
 edit.addEventListener('invalid',e=>{let box=e.target.closest('details');if(box)box.open=true},true);
 edit.onsubmit=e=>{e.preventDefault();let page=e.submitter?.value==='published'?'published':'draft';task(async id=>{
  if(page==='published'&&!confirm('Publish these changes to everyone who visits your portfolio?'))return;
- notice('Saving…');let d=await collect();if(epoch!==id||!token)return;let payload=JSON.stringify(d);if(new Blob([payload]).size>870400)throw Error('Total '+Math.ceil(new Blob([payload]).size/1024)+' KB exceeds 850 KB. Use image links or smaller uploads.');
+ notice('Saving…');let d=await collect();if(epoch!==id||!token)return;let payload=JSON.stringify(d);if(new Blob([payload]).size>1024000)throw Error('Total '+Math.ceil(new Blob([payload]).size/1024)+' KB exceeds 1,000 KB. Use image links or smaller uploads.');
  let condition=versions[page]?'currentDocument.updateTime='+encodeURIComponent(versions[page]):'currentDocument.exists=false';
  let a=await fetch(base+page+'?key='+key+'&'+condition,{method:'PATCH',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({fields:{payload:{stringValue:payload}}}),signal:AbortSignal.timeout(22000)});
  if(epoch!==id)return;if(!a.ok)throw Error([400,409,412].includes(a.status)?'Save conflict. Reload the current version before saving.':'Save failed. Check your connection, rules or session.');
